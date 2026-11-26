@@ -34,6 +34,9 @@ design between computers, and **Print** for a paper copy.
   50 mW (17 dBm) becomes 25 mW (14 dBm) per leg, about 13.5 dBm with real splitter loss.
 - Fiber transmitter limits apply to the **total** of all carriers on the link. With four
   carriers, each one must be 6 dB below the total.
+- **EXT ATT** on a Wisycom MTK982 / MTK952 plugged straight into a CSI16T or CSI16T2 raises the
+  transmitter's power by the combiner's loss, so the power you set is what leaves the combiner.
+  The transmitter cannot go above its top power (2 W on the MTK982).
 - Every attenuator is treated as the older **HAT-x+ at 1 W** for a safety margin. The newer
   HAT-xA+ parts take more power; tick **HAT-xA+** on an input to use their ratings, and check
   the part number on the pad.
@@ -89,8 +92,8 @@ ch51/53 one way and ch55/57 back on one fiber.
 | Kind | Models |
 |---|---|
 | IEM transmitters | Shure PSM1000 (P10T), PSM900 (P9T), Axient Digital PSM ADTD / ADTQ; Sennheiser SR 2000 / SR 2050; Wisycom MTK952 (with and without M/S), MTK982; Lectrosonics M2T, IFBT20, IFBT4, IFBT4-VHF |
-| Combiners | Shure PA821B, PA421B, PA411, AD8C (2 × 4:1, 8:1), AD221; Sennheiser AC 3200-II (+ High Gain); Wisycom CSI16T (16:1, 2 × 8:1, 4 × 4:1); Mini-Circuits ZAPD-1+; Lectrosonics M2C-L; RF Venue COMBINE4, COMBINE6 HDR, COMBINE8, 2X1 SPLIT; generic active / passive |
-| Splitters | Mini-Circuits ZAPD-1+ (2-way, 10 W); Wisycom CSI16T in reverse (16-, 8- or 4-way); generic 2 / 3 / 4 / 8-way |
+| Combiners | Shure PA821B, PA421B, PA411, AD8C (2 × 4:1, 8:1), AD221; Sennheiser AC 3200-II (+ High Gain); Wisycom CSI16T (16:1, 2 × 8:1, 4 × 4:1; External combiner switch), CSI16T2 (16:1, 2 × 8:1), CSA221; Mini-Circuits ZAPD-1+; Lectrosonics M2C-L; RF Venue COMBINE4, COMBINE6 HDR, COMBINE8, 2X1 SPLIT; generic active / passive |
+| Splitters | Mini-Circuits ZAPD-1+ (2-way, 10 W); Wisycom CSA221 (2-way); Wisycom CSI16T in reverse (16-, 8- or 4-way); generic 2 / 3 / 4 / 8-way |
 | Directional couplers | Mini-Circuits ZFDC-20-4+, ZFDC-20-5+, ZFBDC20-13HP+, ZFBDC20-62HP+, ZFDC-20-1H+ (20 dB); ZFDC-10-2, ZFDC-10-21, ZFDC-10-5+, ZFDC-10-182+, ZFDC-10-1+ (10 dB); generic |
 | Fiber transmitters | Wisycom BFL-T2, BFL-T1, MFL, MFL-TTRR / MFL-RRTT chassis; RF Venue Optix (Series 2, Series 3); PWS PRZM T1; RFOptic Programmable 2.5GHz |
 | Fiber receivers | Wisycom BFL-R2, BFL-R1, MFL RX; RF Venue Optix; PWS PRZM R1; RFOptic Programmable 2.5GHz |

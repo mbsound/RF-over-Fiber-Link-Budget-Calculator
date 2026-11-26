@@ -246,12 +246,12 @@ const IEM = {
     note:'Low 10 / Standard 30 / High 50 mW.\n100 mW in the US version only.'},
   sr2050:{name:'Sennheiser SR 2050 IEM (twin)', short:'SR2050', ch:2, powers:[10,30,50,100], def:30, src:'2000_IEM_Series_EN.pdf',
     note:'Low 10 / Standard 30 / High 50 mW.\n100 mW in the US version only.'},
-  mtk952std:{name:'Wisycom MTK952 (no M/S option)', short:'MTK952', ch:2, powers:[10,20,50,100,200], def:50, src:'MTK952_en-u08-A5.pdf',
+  mtk952std:{name:'Wisycom MTK952 (no M/S option)', short:'MTK952', ch:2, powers:[10,20,50,100,200], def:50, compMax:200, src:'MTK952_en-u08-A5.pdf',
     note:'10–200 mW (0W2), up to 2 W on the 2W0 version.\nNo 0 dBm aux port without the M/S option.\nTo feed fiber, split or couple the main RF output and pad it down.'},
-  mtk952:{name:'Wisycom MTK952N (MS option)', short:'MTK952', ch:2, powers:[10,20,50,100,200], def:50, aux:{dbm:0,label:'M-S I/O 0 dBm'}, src:'MTK952_en-u08-A5.pdf',
+  mtk952:{name:'Wisycom MTK952N (MS option)', short:'MTK952', ch:2, powers:[10,20,50,100,200], def:50, compMax:200, aux:{dbm:0,label:'M-S I/O 0 dBm'}, src:'MTK952_en-u08-A5.pdf',
     note:'10–200 mW (0W2), up to 2 W on the 2W0 version.\nWith the MS option in Master mode, the M-S I/O port gives a 0 dBm copy for fiber.\nNo pad needed for a single carrier.'},
-  mtk982:{name:'Wisycom MTK982', short:'MTK982', ch:2, powers:[10,20,30,50,75,100,150,200,250,400,500,750,1000,1500,2000], def:50, aux:{dbm:0,label:'AUX 0 dBm (SMA)'}, src:'MTK982_en-u11-A5.pdf',
-    note:'10 mW to 2 W (US: 250 mW max at 470–608 MHz).\nAUX RF output (SMA) at 0 dBm for fiber.\nIf EXT ATT is on, the main output is raised to cover combiner loss.'},
+  mtk982:{name:'Wisycom MTK982', short:'MTK982', ch:2, powers:[10,20,30,50,75,100,150,200,250,400,500,750,1000,1500,2000], def:50, compMax:2000, aux:{dbm:0,label:'AUX 0 dBm (SMA)'}, src:'MTK982_en-u11-A5.pdf',
+    note:'10 mW to 2 W (US: 250 mW max at 470–608 MHz).\nAUX RF output (SMA) at 0 dBm for fiber.\nWith EXT ATT on and a Wisycom smart combiner, the main output is raised to cover the combiner loss (2 W at most).'},
   m2t:{name:'Lectrosonics M2T (Duet)', short:'M2T', ch:2, powers:[10,25,50], def:50, src:'M2T_td_ALL.pdf',
     note:'Two RF carriers, each on its own BNC output.\nSelectable 10 / 25 / 50 mW per carrier.\nThe E06 version is set in radiated power instead (20 / 50 / 100 mW EIRP) — choose “Other transmitter” and enter what leaves the BNC.'},
   ifbt20:{name:'Lectrosonics IFBT20', short:'IFBT20', ch:2, powers:[10,25,50,100,250], def:50, src:'IFBT20_td_ALL.pdf',
@@ -289,13 +289,20 @@ const COMB = {
     note:'Passive. Loss 12 dB typical in 8:1 mode.\nInput max 27 dBm average (0.5 W), 36 dBm peak.'},
   ad221:{name:'Shure AD221 (passive, 2 in)', f:[470,960], active:false, ins:2, gain:-4, inMax:27, src:'ADPSM-user-guide.pdf',
     note:'Passive 2:1. Loss 4 dB typical.\nInput max 27 dBm average.'},
-  csi16t:{name:'Wisycom CSI16T (passive smart combiner)', f:[470,800], active:false, inMax:34.8, defMode:'16', src:'CSI16T-en-u05_A5.pdf',
+  csi16t:{name:'Wisycom CSI16T (passive smart combiner)', f:[470,800], active:false, smart:true, inMax:34.8, defMode:'16', src:'CSI16T-en-u05_A5.pdf',
     modes:{
-      '16':{label:'1 × 16:1 (≈12 dB)', ins:16, banks:1, gain:-12,
-        modeNote:'\nWith an MTK982 and EXT ATT on, the transmitter raises its output to cover this loss (2 W max).\nSet the transmitter block to what actually leaves the TX.'},
+      '16':{label:'1 × 16:1 (≈12 dB)', ins:16, banks:1, gain:-12, extComb:3,
+        modeNote:'\nExternal combiner switch: for two CSI16Ts joined by a two-way combiner (32 transmitters). Transmitters with EXT ATT on then add 3 dB more, 15 dB in total.'},
       '8': {label:'2 × 8:1 (≈9 dB)',   ins:16, banks:2, gain:-9},
       '4': {label:'4 × 4:1 (≈6 dB)',   ins:16, banks:4, gain:-6}},
-    note:'Passive, 470–800 MHz.\nMax 3 W (+34.8 dBm) per input.\nAbout 30 dB separation between inputs.\nTerminate ALL unused ports of the selected combination with 50 Ω terminators rated 2 W.'},
+    note:'Passive, 470–800 MHz.\nMax 3 W (+34.8 dBm) per input.\nAbout 30 dB separation between inputs.\nTerminate ALL unused ports of the selected combination with 50 Ω terminators rated 2 W.\nAn MTK982 or MTK952 plugged straight in can cover the loss itself: turn on EXT ATT on the transmitter block.'},
+  csi16t2:{name:'Wisycom CSI16T2 (passive smart combiner)', f:[400,1300], active:false, smart:true, inMax:34, defMode:'16', src:'CSI16T2-en-b04.pdf',
+    modes:{
+      '16':{label:'1 × 16:1 (≈13 dB)', ins:16, banks:1, gain:-13},
+      '8': {label:'2 × 8:1 (≈10 dB)',  ins:16, banks:2, gain:-10}},
+    note:'Passive, 400–1300 MHz.\nMax 2.5 W (+34 dBm) per input.\nTerminate unused ports with 50 Ω terminators.\nAn MTK982 or MTK952 plugged straight in can cover the loss itself: turn on EXT ATT on the transmitter block.'},
+  csa221:{name:'Wisycom CSA221 (passive, 2 in)', f:[470,960], active:false, ins:2, gain:-4, src:'CSA221-en-b04.pdf',
+    note:'Passive 2:1, 470–960 MHz. Loss 4 dB.\nThe box holds two of these — add a second block to use the other half.\nPasses DC (up to 1.5 A).\nThe spec sheet gives no maximum RF power — check with Wisycom before running high power through it.'},
   zapd1:{name:'Mini-Circuits ZAPD-1+ (passive, 2 in)', f:[500,1000], active:false, ins:2, gain:-3.2, inMax:21, src:'ZAPD-1+.pdf',
     note:'Passive 2:1, 500–1000 MHz — it does not cover 470–500 MHz.\nLoss about 3.2 dB per carrier (3 dB for combining two ways + 0.2 dB real loss).\nMaximum 125 mW (+21 dBm) per input: half of each carrier is burnt off inside, and the spec sheet allows only 0.125 W of that.\nIsolation between the inputs about 25 dB.'},
   genpass:{name:'Other passive combiner', active:false, ins:4, gain:null, src:'',
@@ -357,6 +364,8 @@ const AMP = {
 const SPLIT = {
   zapd1:{name:'Mini-Circuits ZAPD-1+ (2-way, 10 W)', short:'ZAPD-1+', ways:2, excess:0.2, maxW:10, f:[500,1000], src:'ZAPD-1+.pdf',
     note:'2-way, 500–1000 MHz, up to 10 W in as a splitter.\nLoss per output about 3.2 dB (3 dB split + 0.2 dB real loss; the spec sheet allows up to 0.6 dB).\nBNC as ZAPD-1+, SMA as ZAPD-1-S+, N as ZAPD-1-N+.\nPasses DC, up to 250 mA per port.'},
+  csa221:{name:'Wisycom CSA221 (2-way)', short:'CSA221', ways:2, excess:1, maxW:null, f:[470,960], src:'CSA221-en-b04.pdf',
+    note:'2-way, 470–960 MHz. Loss 4 dB to each output.\nThe box holds two of these — add a second block to use the other half.\nPasses DC (up to 1.5 A).\nThe spec sheet gives no maximum RF power — check with Wisycom before running high power through it.'},
   csi16t16:{name:'Wisycom CSI16T in reverse, 1 × 16-way (≈12 dB)', short:'CSI16T reversed', ways:16, excess:0, maxW:3, f:[470,800], src:'CSI16T-en-u05_A5.pdf',
     note:'The passive CSI16T run backwards: the antenna socket is the input and all 16 transmitter sockets are outputs.\nLoss about 12 dB to each output.\nThe manual only covers combining. Maximum is taken as 3 W in, the same as its rating per socket as a combiner.\nTerminate ALL unused sockets with 50 Ω terminators rated 2 W.'},
   csi16t8:{name:'Wisycom CSI16T in reverse, one 8-way group (≈9 dB)', short:'CSI16T reversed', ways:8, excess:0, maxW:3, f:[470,800], src:'CSI16T-en-u05_A5.pdf',
@@ -556,6 +565,17 @@ function devBand(n){
   if (!m) return null;
   return {rs: m.f ? (Array.isArray(m.f[0]) ? m.f : [m.f]) : null, hint: m.fHint, generic: !m.src};
 }
+// EXT ATT: a Wisycom transmitter plugged straight into a Wisycom smart combiner raises its power by the combiner's loss,
+// so the power set on the transmitter is what leaves the combiner. It can't go above the transmitter's top power.
+function compFor(n){
+  const m = IEM[n.model]; if (n.type !== 'source' || n.extComp !== 'on' || !m.compMax) return null;
+  const e = S.edges.find(e => e.from.n === n.id && e.from.p === 0), c = e && node(e.to.n);
+  if (!c || c.type !== 'combiner' || !COMB[c.model].smart) return {none:true, raise:0, want:0, short:0};
+  const sp = combSpec(c), ext = sp.extComb && c.extComb === 'on' ? sp.extComb : 0;
+  const want = -sp.gain + ext, raise = Math.max(0, Math.min(want, mw2dbm(m.compMax) - mw2dbm(+n.mw)));
+  return {want, raise, ext, comb:c, pad:+e.pad || 0, short:want - raise};
+}
+const srcDbm = n => mw2dbm(+n.mw) + ((compFor(n) || {}).raise || 0);
 function rxGain(n){ return RFRX[n.model].link + (+n.gain || 0); }
 const AMP_MAX_W = 5, AMP_PASSIVE_LOSS = 3.5;
 // combiner/amplifier: loss of the input stage in front of the amplifier (0 for a plain amplifier)
@@ -781,7 +801,15 @@ function compute(){
 
     if (n.type === 'source'){
       const m = IEM[n.model];
-      set(0, [{cid:n.id, label:n.label, dbm:mw2dbm(+n.mw)}]);
+      set(0, [{cid:n.id, label:n.label, dbm:srcDbm(n)}]);
+      const cp = compFor(n);
+      if (cp && cp.none) chk(n, 'warn', 'EXT ATT is on, but RF OUT is not plugged straight into a Wisycom smart combiner (CSI16T or CSI16T2), so the power is not raised.');
+      else if (cp){
+        const cn = esc(cp.comb.label), out = srcDbm(n);
+        if (cp.short > 0.05) chk(n, 'warn', `EXT ATT needs ${fDb(cp.want)} dB to cover the ${cn}, but this transmitter stops at ${fMw(m.compMax)}.<br>It is raised ${f1(cp.raise)} dB to ${fMw(dbm2mw(out))}, so about ${fMw(dbm2mw(out - cp.want))} leaves the combiner instead of ${fMw(+n.mw)}.`);
+        else chk(n, 'info', `EXT ATT: raised ${f1(cp.raise)} dB to <b>${fMw(dbm2mw(out))}</b> (${fDbm(out)}) so that ${fMw(+n.mw)} leaves the ${cn}${cp.ext ? ' and its external combiner' : ''}.`);
+        if (cp.pad > 0) chk(n, 'warn', `There is a ${f1(cp.pad)} dB pad between this transmitter and the ${cn}. EXT ATT does not know about it, so the level after the combiner is ${f1(cp.pad)} dB lower than set.`);
+      }
       if (m.aux) set(1, [{cid:n.id, label:n.label + ' (aux)', dbm:m.aux.dbm}]);
       if (!S.edges.some(e => e.from.n === n.id)) chk(n, 'info', 'Not connected to anything yet.');
     }
@@ -805,6 +833,14 @@ function compute(){
     }
     if (n.type === 'combiner'){
       const m = combSpec(n), g = combGain(n);
+      if (m.extComb && n.extComb === 'on'){
+        const o = S.edges.find(e => e.from.n === n.id && e.from.p === 0), nx = o && node(o.to.n);
+        const two = nx && nx.type === 'combiner' && !COMB[nx.model].active && combIns(nx) === 2;
+        const comp = S.edges.filter(e => e.to.n === n.id).map(e => node(e.from.n)).filter(t => { const c = compFor(t); return c && !c.none; }).length;
+        if (!two) chk(n, 'warn', `External combiner is on, but the output does not go into a two-way passive combiner.<br>Transmitters with EXT ATT on are raised ${m.extComb} dB more than this combiner loses.`);
+        else if (Math.abs(-combGain(nx) - m.extComb) > 0.25) chk(n, 'info', `External combiner covers ${m.extComb} dB. The ${esc(nx.label)} loses ${f1(-combGain(nx))} dB, so each carrier ends ${f1(Math.abs(-combGain(nx) - m.extComb))} dB ${-combGain(nx) > m.extComb ? 'under' : 'over'} the power set on the transmitter.`);
+        if (!comp) chk(n, 'info', 'External combiner only does something for MTK982 / MTK952 transmitters with EXT ATT on.');
+      }
       // each output (bank) carries only the carriers on its own group of inputs
       outPorts(n).forEach((_, b) => set(b, ins.flatMap((x, i) => x && combBank(n, i) === b ? x.after.map(c => ({...c, dbm:c.dbm + g - combCut(n, x)})) : [])));
       if ((m.banks || 1) > 1) outPorts(n).forEach((name, b) => {
@@ -975,7 +1011,7 @@ function subtitle(n){
 }
 function headline(n){
   const t = R.nodeTotal[n.id];
-  if (n.type === 'source') return {txt:`${fMw(+n.mw)} · ${fDbm(mw2dbm(+n.mw))}`, cls:''};
+  if (n.type === 'source') return {txt:`${fMw(dbm2mw(srcDbm(n)))} · ${fDbm(srcDbm(n))}`, cls:''};
   if (n.type === 'split') return {txt:`each out ${fDb(-(10*Math.log10(n.ways)+(+n.excess||0)))} dB`, cls:''};
   if (n.type === 'coupler') return {txt:`thru ${fDb(-n.through)} / tap ${fDb(-n.coupling)} dB`, cls:''};
   if (n.type === 'combiner') return {txt:`${COMB[n.model].active?'gain':'loss'} ${fDb(combGain(n))} dB · ${t.n} carrier${t.n===1?'':'s'}`, cls:''};
@@ -1169,7 +1205,9 @@ function renderLedger(){
     outPorts(n).forEach((pn, p) => {
       const lv = R.out[n.id + ':' + p][0].dbm;
       if (!S.edges.some(e => e.from.n === n.id && e.from.p === p)) return;
-      walk(n, p, lv, [{what:`${n.label} ${pn}`, d:null, lv, tot:null}], [`${n.label} ${pn}`], new Set([n.id]));
+      const cp = p === 0 ? compFor(n) : null, start = [{what:`${n.label} ${pn}`, d:null, lv, tot:null}];
+      if (cp && cp.raise > 0.05){ start[0] = {what:`${n.label} ${pn} — power set`, d:null, lv:lv - cp.raise, tot:null}; start.push({what:`EXT ATT raises the transmitter to cover the ${cp.comb.label}`, d:cp.raise, lv, tot:null}); }
+      walk(n, p, lv, start, [`${n.label} ${pn}`], new Set([n.id]));
     });
   });
   if (!paths.length){ el.innerHTML = `<div class="empty">Connect a transmitter to see its gain ledger.</div>`; return; }
@@ -1298,7 +1336,9 @@ function renderInspector(){
     h += `<div class="row"><label>RF output power</label>` + (m.powers
       ? `<select data-k="mw">${m.powers.map(p => opt(p, `${p} mW (${f1(mw2dbm(p))} dBm)`, n.mw)).join('')}</select>`
       : `<input type="number" step="any" min="0.001" data-k="mw" value="${n.mw}"> mW`) + `</div>`;
-    h += `<div class="msg info">${fMw(+n.mw)} = <b>${fDbm(mw2dbm(+n.mw))}</b>${m.aux ? `<br>${esc(m.aux.label)}: ${fDbm(m.aux.dbm)} (${fMw(dbm2mw(m.aux.dbm))}) — independent of the power setting.` : ''}</div>`;
+    if (m.compMax) h += `<div class="row"><label>EXT ATT (cover combiner loss)</label><select data-k="extComp">${opt('off', 'Off', n.extComp)}${opt('on', 'On', n.extComp)}</select></div>`;
+    const cpI = compFor(n), up = cpI && cpI.raise > 0.05;
+    h += `<div class="msg info">${up ? `Set to ${fMw(+n.mw)}, raised ${f1(cpI.raise)} dB by EXT ATT: ` : ''}${fMw(dbm2mw(srcDbm(n)))} = <b>${fDbm(srcDbm(n))}</b>${up ? ' leaves the transmitter' : ''}${m.aux ? `<br>${esc(m.aux.label)}: ${fDbm(m.aux.dbm)} (${fMw(dbm2mw(m.aux.dbm))}) — independent of the power setting.` : ''}</div>`;
     h += `<div class="note">${noteHtml(m.note)}</div>`; // a note may span several lines
     h += `<h3>Outputs</h3>` + outPorts(n).map((pn,p) => {
       const e = S.edges.find(e => e.from.n === n.id && e.from.p === p);
@@ -1329,7 +1369,8 @@ function renderInspector(){
   if (n.type === 'combiner'){
     const m = combSpec(n);
     h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${Object.entries(COMB).map(([k,v])=>opt(k, v.name, n.model)).join('')}</select></div>`;
-    if (m.modes) h += `<div class="row"><label>Mode</label><select data-k="mode" style="flex:1">${Object.entries(m.modes).map(([k,v])=>opt(k, v.label, n.mode || m.defMode)).join('')}</select></div>`;
+    if (m.modes) h += `<div class="row"><label>Mode</label><select data-k="mode" style="flex:1">${Object.entries(m.modes).map(([k,v])=>opt(k, v.label, m.modes[n.mode] ? n.mode : m.defMode)).join('')}</select></div>`;
+    if (m.extComb) h += `<div class="row"><label>External combiner</label><select data-k="extComb">${opt('off', 'Off', n.extComb)}${opt('on', `On (+${m.extComb} dB from the transmitters)`, n.extComb)}</select></div>`;
     if (n.model === 'genpass' || n.model === 'genact') h += `<div class="row"><label>Inputs</label><input type="number" min="2" max="16" step="1" data-k="ins" value="${n.ins}"></div>`;
     if (n.model === 'genpass') h += `<div class="row"><label>Extra loss (dB)</label><input type="number" step="0.1" min="0" data-k="excess" value="${n.excess}"></div>`;
     h += `<div class="row"><label>${m.active?'Gain':'Gain (loss is negative)'} override</label><input type="number" step="0.5" data-k="gainOverride" value="${n.gainOverride ?? ''}" placeholder="${f1(combGain({...n, gainOverride:null}))}"> dB</div>`;
@@ -1405,10 +1446,10 @@ function save(){ if (SHOT) return; try { localStorage.setItem('iem-linkbudget-v1
 // keep settings inside sensible ranges
 function fixNode(n){
   const num = (v, lo, d) => isFinite(+v) && v !== '' && v != null ? Math.max(lo, +v) : d;
-  if (n.type === 'source'){ if (!(+n.mw > 0)) n.mw = IEM[n.model].def; n.mw = +n.mw; }
+  if (n.type === 'source'){ if (!(+n.mw > 0)) n.mw = IEM[n.model].def; n.mw = +n.mw; n.extComp = n.extComp === 'on' && IEM[n.model].compMax ? 'on' : 'off'; }
   if (n.type === 'split'){ if (!Object.hasOwn(SPLIT, n.model)) n.model = 'generic'; if (n.model !== 'generic') n.ways = SPLIT[n.model].ways; n.ways = Math.min(16, Math.max(2, Math.round(+n.ways) || 2)); n.excess = num(n.excess, 0, 0.5); }
   if (n.type === 'coupler'){ if (!Object.hasOwn(COUPLER, n.model)) n.model = 'generic'; n.coupling = num(n.coupling, 0, 20); n.through = num(n.through, 0, 0.5); }
-  if (n.type === 'combiner'){ n.ins = Math.min(16, Math.max(2, Math.round(+n.ins) || 4)); n.excess = num(n.excess, 0, 0.5); }
+  if (n.type === 'combiner'){ const cm = COMB[n.model]; if (cm.modes && !cm.modes[n.mode]) n.mode = cm.defMode; n.extComb = n.extComb === 'on' ? 'on' : 'off'; n.ins = Math.min(16, Math.max(2, Math.round(+n.ins) || 4)); n.excess = num(n.excess, 0, 0.5); }
   if (n.type === 'amp'){ if (n.inMode !== 'active') n.inMode = 'passive'; delete n.maxW; n.outW = AMP[n.model].ins && +n.outW > 0 ? Math.min(5, +n.outW) : null; }
   return n;
 }
