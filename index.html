@@ -397,6 +397,115 @@ const COUPLER = {
     note:'10–1800 MHz. Tap about 10.3 dB and through loss about 1.3 dB at 500–700 MHz.\nMaximum input 0.5 W — less than most IEM transmitters on high power.'},
   zfdc101:{name:'Mini-Circuits ZFDC-10-1+ (10 dB, to 500 MHz)', short:'ZFDC-10-1+', coupling:11, through:0.9, maxW:3, f:[1,500], src:'ZFDC-10-1+.pdf',
     note:'1–500 MHz. Tap 10.5 dB nominal, about 11 dB at 500 MHz.\nThrough loss about 0.9 dB at 400–500 MHz.\nMaximum input 3 W (1.5 W below 10 MHz).'},
+  rfl_rfdc1m06g10hn:{name:'RF-Lambda RFDC1M06G10-HN (10 dB, 50 W, SMA)', short:'RFDC1M06G10-HN', grp:'RF-Lambda directional couplers', coupling:10, through:1.3, maxW:50, f:[100,18000], src:'RFDC1M06G10-HN.pdf',
+    note:'100 MHz – 18 GHz.\nTap 10 dB (9–11.5 dB).\nThrough loss about 1.3 dB in the IEM band.\nThrough loss is the 0.2–4.5 GHz figure (1.6 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc1m06g10rt:{name:'RF-Lambda RFDC1M06G10-RT (10 dB, 50 W, SMA)', short:'RFDC1M06G10-RT', grp:'RF-Lambda directional couplers', coupling:10, through:1.15, maxW:50, f:[100,18000], src:'RFDC1M06G10-RT.pdf',
+    note:'100 MHz – 18 GHz.\nTap 10 dB (9–11.5 dB).\nThrough loss about 1.15 dB in the IEM band.\nThrough loss is the 0.2–4.5 GHz figure (1.5 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc1m06g10:{name:'RF-Lambda RFDC1M06G10 (10 dB, 50 W, SMA)', short:'RFDC1M06G10', grp:'RF-Lambda directional couplers', coupling:10, through:1.15, maxW:50, f:[100,18000], src:'RFDC1M06G10.pdf',
+    note:'100 MHz – 18 GHz.\nTap 10 dB (9–11.5 dB).\nThrough loss about 1.15 dB in the IEM band.\nThrough loss is the 0.2–4.5 GHz figure (1.5 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc1m8m20:{name:'RF-Lambda RFDC1M8M20 (20 dB, 500 W, N)', short:'RFDC1M8M20', grp:'RF-Lambda directional couplers', coupling:20, through:0.3, maxW:500, f:[100,800], src:'RFDC1M8M20.pdf',
+    note:'100–800 MHz.\nTap 20 dB (19–21 dB).\nThrough loss about 0.3 dB in the IEM band.\nFigures are for 200–800 MHz (0.5 dB through loss at most).\nMaximum input 500 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc1m8m30:{name:'RF-Lambda RFDC1M8M30 (30 dB, 500 W, N)', short:'RFDC1M8M30', grp:'RF-Lambda directional couplers', coupling:30, through:0.2, maxW:500, f:[100,800], src:'RFDC1M8M30.pdf',
+    note:'100–800 MHz.\nTap 30 dB (29–31 dB).\nThrough loss about 0.2 dB in the IEM band.\nFigures are for 200–800 MHz (0.4 dB through loss at most).\nMaximum input 500 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc3m5m30:{name:'RF-Lambda RFDC3M5M30 (30 dB, 300 W, N)', short:'RFDC3M5M30', grp:'RF-Lambda directional couplers', coupling:30, through:0.1, maxW:300, f:[300,500], src:'RFDC3M5M30.pdf',
+    note:'300–500 MHz.\nTap 30 dB (29.2–30.8 dB).\nThrough loss about 0.1 dB in the IEM band.\nStops at 500 MHz.\nMaximum input 300 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc4m3g10:{name:'RF-Lambda RFDC4M3G10 (10 dB, 50 W, SMA)', short:'RFDC4M3G10', grp:'RF-Lambda directional couplers', coupling:10, through:0.5, maxW:50, f:[400,3000], src:'RFDC4M3G10.pdf',
+    note:'400 MHz – 3 GHz.\nTap 10 dB (9–11 dB).\nThrough loss about 0.5 dB in the IEM band.\nThrough loss is the 0.4–1 GHz figure (0.8 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc4m3g10n:{name:'RF-Lambda RFDC4M3G10N (10 dB, 100 W, N)', short:'RFDC4M3G10N', grp:'RF-Lambda directional couplers', coupling:10, through:0.8, maxW:100, f:[400,3000], src:'RFDC4M3G10N.pdf',
+    note:'400 MHz – 3 GHz.\nTap 10 dB (9–11 dB).\nThrough loss about 0.8 dB in the IEM band.\nThrough loss 1.0 dB at most.\nMaximum input 100 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc4m3g20sfm:{name:'RF-Lambda RFDC4M3G20-SFM (20 dB, 50 W, SMA)', short:'RFDC4M3G20-SFM', grp:'RF-Lambda directional couplers', coupling:20, through:0.3, maxW:50, f:[400,3000], src:'RFDC4M3G20-SFM.pdf',
+    note:'400 MHz – 3 GHz.\nTap 20 dB (19–21 dB).\nThrough loss about 0.3 dB in the IEM band.\nInput and tap are SMA sockets, the output is an SMA plug.\nThrough loss 0.4 dB at most.\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc4m3g20:{name:'RF-Lambda RFDC4M3G20 (20 dB, 50 W, SMA)', short:'RFDC4M3G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.3, maxW:50, f:[400,3000], src:'RFDC4M3G20.pdf',
+    note:'400 MHz – 3 GHz.\nTap 20 dB (19–21 dB).\nThrough loss about 0.3 dB in the IEM band.\nThrough loss 0.4 dB at most.\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc4m3g20n:{name:'RF-Lambda RFDC4M3G20N (20 dB, 100 W, N)', short:'RFDC4M3G20N', grp:'RF-Lambda directional couplers', coupling:20, through:0.3, maxW:100, f:[400,3000], src:'RFDC4M3G20N.pdf',
+    note:'400 MHz – 3 GHz.\nTap 20 dB (19–21 dB).\nThrough loss about 0.3 dB in the IEM band.\nThrough loss 0.4 dB at most.\nMaximum input 100 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m06g10:{name:'RF-Lambda RFDC5M06G10 (10 dB, 50 W, SMA)', short:'RFDC5M06G10', grp:'RF-Lambda directional couplers', coupling:10, through:0.7, maxW:50, f:[500,6000], src:'RFDC5M06G10.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11 dB).\nThrough loss about 0.7 dB in the IEM band.\nThrough loss is the 0.5–2 GHz figure (0.9 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m06g15:{name:'RF-Lambda RFDC5M06G15 (15 dB, 50 W, SMA)', short:'RFDC5M06G15', grp:'RF-Lambda directional couplers', coupling:15, through:0.3, maxW:50, f:[500,6000], src:'RFDC5M06G15.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 15 dB (14–16 dB).\nThrough loss about 0.3 dB in the IEM band.\nThrough loss is the 0.5–2 GHz figure (0.5 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m06g20h:{name:'RF-Lambda RFDC5M06G20-H (20 dB, 50 W, SMA)', short:'RFDC5M06G20-H', grp:'RF-Lambda directional couplers', coupling:20, through:0.4, maxW:50, f:[500,6000], src:'RFDC5M06G20-H.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21 dB).\nThrough loss about 0.4 dB in the IEM band.\nThrough loss 0.7 dB at most.\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m06g20:{name:'RF-Lambda RFDC5M06G20 (20 dB, 50 W, SMA)', short:'RFDC5M06G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.3, maxW:50, f:[500,6000], src:'RFDC5M06G20.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21 dB).\nThrough loss about 0.3 dB in the IEM band.\nThrough loss is the 0.5–2 GHz figure (0.35 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m18g10:{name:'RF-Lambda RFDC5M18G10 (10 dB, 50 W, SMA)', short:'RFDC5M18G10', grp:'RF-Lambda directional couplers', coupling:10, through:1.2, maxW:50, f:[500,18000], src:'RFDC5M18G10.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11 dB).\nThrough loss about 1.2 dB in the IEM band.\nThrough loss is the 0.5–12.4 GHz figure (1.5 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m18g10n:{name:'RF-Lambda RFDC5M18G10N (10 dB, 50 W, N)', short:'RFDC5M18G10N', grp:'RF-Lambda directional couplers', coupling:10, through:0.8, maxW:50, f:[500,18000], src:'RFDC5M18G10N.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11.5 dB).\nThrough loss about 0.8 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (1.2 dB at most).\nMaximum input 50 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m18g20:{name:'RF-Lambda RFDC5M18G20 (20 dB, 50 W, SMA)', short:'RFDC5M18G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.7, maxW:50, f:[500,18000], src:'RFDC5M18G20.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21.5 dB).\nThrough loss about 0.7 dB in the IEM band.\nThrough loss is the 0.5–12.4 GHz figure (0.9 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m18g20n:{name:'RF-Lambda RFDC5M18G20N (20 dB, 50 W, N)', short:'RFDC5M18G20N', grp:'RF-Lambda directional couplers', coupling:20, through:0.65, maxW:50, f:[500,18000], src:'RFDC5M18G20N.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21.5 dB).\nThrough loss about 0.65 dB in the IEM band.\nThrough loss is the 0.5–12.4 GHz figure (1.0 dB at most).\nMaximum input 50 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m18g30:{name:'RF-Lambda RFDC5M18G30 (30 dB, 50 W, SMA)', short:'RFDC5M18G30', grp:'RF-Lambda directional couplers', coupling:30, through:0.4, maxW:50, f:[500,18000], src:'RFDC5M18G30.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29–31.5 dB).\nThrough loss about 0.4 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (0.6 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m18g30n:{name:'RF-Lambda RFDC5M18G30N (30 dB, 50 W, N)', short:'RFDC5M18G30N', grp:'RF-Lambda directional couplers', coupling:30, through:0.4, maxW:50, f:[500,18000], src:'RFDC5M18G30N.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29–31.5 dB).\nThrough loss about 0.4 dB in the IEM band.\nThrough loss is the 0.5–12.4 GHz figure (0.6 dB at most).\nMaximum input 50 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m1g20:{name:'RF-Lambda RFDC5M1G20 (20 dB, 500 W, N)', short:'RFDC5M1G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.15, maxW:500, f:[500,1000], src:'RFDC5M1G20.pdf',
+    note:'500 MHz – 1 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19.2–20.8 dB).\nThrough loss about 0.15 dB in the IEM band.\nThe sheet gives 0.1 dB loss not counting the tap (0.3 dB at most); the tap itself takes about 0.05 dB more.\nMaximum input 500 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m1g30:{name:'RF-Lambda RFDC5M1G30 (30 dB, 500 W, N)', short:'RFDC5M1G30', grp:'RF-Lambda directional couplers', coupling:30, through:0.1, maxW:500, f:[500,1000], src:'RFDC5M1G30.pdf',
+    note:'500 MHz – 1 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29.2–30.8 dB).\nThrough loss about 0.1 dB in the IEM band.\nThrough loss 0.3 dB at most.\nMaximum input 500 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m2g06:{name:'RF-Lambda RFDC5M2G06 (6 dB, 50 W, SMA)', short:'RFDC5M2G06', grp:'RF-Lambda directional couplers', coupling:6, through:1.55, maxW:50, f:[500,2500], src:'RFDC5M2G06.pdf',
+    note:'500 MHz – 2.5 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 6 dB (5–7 dB).\nThrough loss about 1.55 dB in the IEM band.\nA 6 dB tap takes a quarter of the power, so the through path loses about 1.55 dB (1.8 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m2g10:{name:'RF-Lambda RFDC5M2G10 (10 dB, 50 W, SMA)', short:'RFDC5M2G10', grp:'RF-Lambda directional couplers', coupling:10, through:0.7, maxW:50, f:[500,2000], src:'RFDC5M2G10.pdf',
+    note:'500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11 dB).\nThrough loss about 0.7 dB in the IEM band.\nThrough loss 0.9 dB at most.\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m2g10b:{name:'RF-Lambda RFDC5M2G10B (10 dB, 60 W, N)', short:'RFDC5M2G10B', grp:'RF-Lambda directional couplers', coupling:10, through:0.7, maxW:60, f:[500,2000], src:'RFDC5M2G10B.pdf',
+    note:'500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9.2–10.8 dB).\nThrough loss about 0.7 dB in the IEM band.\nThe sheet does not give a through loss. 0.7 dB is taken from the RFDC5M2G10 — measure yours.\nMaximum input 60 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m2g15:{name:'RF-Lambda RFDC5M2G15 (15 dB, 50 W, SMA)', short:'RFDC5M2G15', grp:'RF-Lambda directional couplers', coupling:15, through:0.5, maxW:50, f:[500,2000], src:'RFDC5M2G15.pdf',
+    note:'500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 15 dB (15 dB).\nThrough loss about 0.5 dB in the IEM band.\nAn older, short spec sheet: single figures only.\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m2g20:{name:'RF-Lambda RFDC5M2G20 (20 dB, 50 W, SMA)', short:'RFDC5M2G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.35, maxW:50, f:[500,2500], src:'RFDC5M2G20.pdf',
+    note:'500 MHz – 2.5 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21 dB).\nThrough loss about 0.35 dB in the IEM band.\nThe sheet title says 0.5–2 GHz, its table says 0.5–2.5 GHz.\nThrough loss 0.45 dB at most.\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m2g20b:{name:'RF-Lambda RFDC5M2G20B (20 dB, 100 W, N)', short:'RFDC5M2G20B', grp:'RF-Lambda directional couplers', coupling:20, through:0.25, maxW:100, f:[500,2500], src:'RFDC5M2G20B.pdf',
+    note:'500 MHz – 2.5 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21 dB).\nThrough loss about 0.25 dB in the IEM band.\nThrough loss 0.4 dB at most.\nMaximum input 100 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfdc5m2g30:{name:'RF-Lambda RFDC5M2G30 (30 dB, 50 W, SMA)', short:'RFDC5M2G30', grp:'RF-Lambda directional couplers', coupling:30, through:0.15, maxW:50, f:[500,2000], src:'RFDC5M2G30.pdf',
+    note:'500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29–31 dB).\nThrough loss about 0.15 dB in the IEM band.\nThrough loss is the 0.5–1 GHz figure (0.25 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfdc5m2g30b:{name:'RF-Lambda RFDC5M2G30B (30 dB, 100 W, N)', short:'RFDC5M2G30B', grp:'RF-Lambda directional couplers', coupling:30, through:0.15, maxW:100, f:[500,2000], src:'RFDC5M2G30B.pdf',
+    note:'500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29–31 dB).\nThrough loss about 0.15 dB in the IEM band.\nThrough loss 0.3 dB at most.\nMaximum input 100 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfddc1m2g20:{name:'RF-Lambda RFDDC1M2G20 (20 dB dual, 500 W, N)', short:'RFDDC1M2G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.7, maxW:500, f:[110,2000], bi:true, src:'RFDDC1M2G20.pdf',
+    note:'110 MHz – 2 GHz.\nTap 20 dB (18.5–21.5 dB).\nThrough loss about 0.7 dB in the IEM band.\nFigures are for 0.4–2 GHz (0.8 dB through loss at most).\nThe input is an N plug, the output an N socket.\nMaximum input 500 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m06g10:{name:'RF-Lambda RFDDC5M06G10 (10 dB dual, 50 W, SMA)', short:'RFDDC5M06G10', grp:'RF-Lambda directional couplers', coupling:10, through:1.1, maxW:50, f:[500,6000], bi:true, src:'RFDDC5M06G10.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11 dB).\nThrough loss about 1.1 dB in the IEM band.\nThrough loss is the 0.5–2 GHz figure (1.5 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m06g15:{name:'RF-Lambda RFDDC5M06G15 (15 dB dual, 50 W, SMA)', short:'RFDDC5M06G15', grp:'RF-Lambda directional couplers', coupling:15, through:0.5, maxW:50, f:[500,6000], bi:true, src:'RFDDC5M06G15.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 15 dB (14–16 dB).\nThrough loss about 0.5 dB in the IEM band.\nThrough loss is the 0.5–2 GHz figure (0.8 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m06g20:{name:'RF-Lambda RFDDC5M06G20 (20 dB dual, 50 W, SMA)', short:'RFDDC5M06G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.4, maxW:50, f:[500,6000], bi:true, src:'RFDDC5M06G20.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21 dB).\nThrough loss about 0.4 dB in the IEM band.\nThrough loss is the 0.5–2 GHz figure (0.7 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m06g40:{name:'RF-Lambda RFDDC5M06G40 (40 dB dual, 250 W, N)', short:'RFDDC5M06G40', grp:'RF-Lambda directional couplers', coupling:40, through:0.25, maxW:250, f:[500,6000], bi:true, src:'RFDDC5M06G40.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 40 dB (39–41.5 dB).\nThrough loss about 0.25 dB in the IEM band.\nThrough loss 0.5 dB at most.\nMaximum input 250 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m06g50:{name:'RF-Lambda RFDDC5M06G50 (50 dB dual, 250 W, N)', short:'RFDDC5M06G50', grp:'RF-Lambda directional couplers', coupling:50, through:0.25, maxW:250, f:[500,6000], bi:true, src:'RFDDC5M06G50.pdf',
+    note:'500 MHz – 6 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 50 dB (48–52 dB).\nThrough loss about 0.25 dB in the IEM band.\nThrough loss 0.5 dB at most.\nMaximum input 250 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g10:{name:'RF-Lambda RFDDC5M18G10 (10 dB dual, 50 W, SMA)', short:'RFDDC5M18G10', grp:'RF-Lambda directional couplers', coupling:10, through:1.5, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G10.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11 dB).\nThrough loss about 1.5 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (1.8 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g10n:{name:'RF-Lambda RFDDC5M18G10N (10 dB dual, 50 W, N)', short:'RFDDC5M18G10N', grp:'RF-Lambda directional couplers', coupling:10, through:1.5, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G10N.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 10 dB (9–11 dB).\nThrough loss about 1.5 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (1.9 dB at most).\nMaximum input 50 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g20:{name:'RF-Lambda RFDDC5M18G20 (20 dB dual, 50 W, SMA)', short:'RFDDC5M18G20', grp:'RF-Lambda directional couplers', coupling:20, through:0.8, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G20.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21.5 dB).\nThrough loss about 0.8 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (1.2 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g20b:{name:'RF-Lambda RFDDC5M18G20B (20 dB dual, 50 W, SMA)', short:'RFDDC5M18G20B', grp:'RF-Lambda directional couplers', coupling:20, through:0.5, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G20B.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21.5 dB).\nThrough loss about 0.5 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (0.8 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g20n:{name:'RF-Lambda RFDDC5M18G20N (20 dB dual, 50 W, N)', short:'RFDDC5M18G20N', grp:'RF-Lambda directional couplers', coupling:20, through:0.8, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G20N.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 20 dB (19–21.5 dB).\nThrough loss about 0.8 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (1.1 dB at most).\nMaximum input 50 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g30:{name:'RF-Lambda RFDDC5M18G30 (30 dB dual, 50 W, SMA)', short:'RFDDC5M18G30', grp:'RF-Lambda directional couplers', coupling:30, through:0.7, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G30.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29–31.5 dB).\nThrough loss about 0.7 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (1.1 dB at most).\nMaximum input 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m18g30n:{name:'RF-Lambda RFDDC5M18G30N (30 dB dual, 50 W, N)', short:'RFDDC5M18G30N', grp:'RF-Lambda directional couplers', coupling:30, through:0.35, maxW:50, f:[500,18000], bi:true, src:'RFDDC5M18G30N.pdf',
+    note:'500 MHz – 18 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29–31.5 dB).\nThrough loss about 0.35 dB in the IEM band.\nThrough loss is the 0.5–6 GHz figure (0.5 dB at most).\nMaximum input 50 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfddc5m1g30:{name:'RF-Lambda RFDDC5M1G30 (30 dB dual, 500 W, N)', short:'RFDDC5M1G30', grp:'RF-Lambda directional couplers', coupling:30, through:0.1, maxW:500, f:[500,1000], bi:true, src:'RFDDC5M1G30.pdf',
+    note:'500 MHz – 1 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTap 30 dB (29.2–30.8 dB).\nThrough loss about 0.1 dB in the IEM band.\nThrough loss 0.3 dB at most.\nMaximum input 500 W.\nN sockets, not BNC — it needs adaptors or N cables.\nDual directional: it has a forward tap and a reverse tap. Use the forward tap.'},
+  rfl_rfhb03m03gvt:{name:'RF-Lambda RFHB03M03GVT (3 dB hybrid, 50 W, SMA)', short:'RFHB03M03GVT', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.5, through:3.5, maxW:50, f:[300,3000], src:'RFHB03M03GVT.pdf',
+    note:'3 dB hybrid coupler, 300 MHz – 3 GHz.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.5 dB lower (3 dB for the split + 0.5 dB real loss, 0.8 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb03m05mvn:{name:'RF-Lambda RFHB03M05MVN (3 dB hybrid, 120 W, N)', short:'RFHB03M05MVN', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.1, through:3.1, maxW:120, f:[380,520], src:'RFHB03M05MVN.pdf',
+    note:'3 dB hybrid coupler, 380–520 MHz. It stops at 520 MHz.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.1 dB lower (3 dB for the split + 0.1 dB real loss, 0.3 dB at most).\nMaximum 120 W.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  rfl_rfhb03m07mvt:{name:'RF-Lambda RFHB03M07MVT (3 dB hybrid, 50 W, SMA)', short:'RFHB03M07MVT', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.15, through:3.15, maxW:50, f:[350,700], src:'RFHB03M07MVT.pdf',
+    note:'3 dB hybrid coupler, 350–700 MHz.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.15 dB lower (3 dB for the split + 0.15 dB real loss, 0.3 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb04m08mvt:{name:'RF-Lambda RFHB04M08MVT (3 dB hybrid, 50 W, SMA)', short:'RFHB04M08MVT', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.2, through:3.2, maxW:50, f:[400,800], src:'RFHB04M08MVT.pdf',
+    note:'3 dB hybrid coupler, 400–800 MHz.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.2 dB lower (3 dB for the split + 0.2 dB real loss, 0.3 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb04m09mvt:{name:'RF-Lambda RFHB04M09MVT (3 dB hybrid, 50 W, SMA)', short:'RFHB04M09MVT', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.2, through:3.2, maxW:50, f:[450,900], src:'RFHB04M09MVT.pdf',
+    note:'3 dB hybrid coupler, 450–900 MHz.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.2 dB lower (3 dB for the split + 0.2 dB real loss, 0.3 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb05m01gvt:{name:'RF-Lambda RFHB05M01GVT (3 dB hybrid, 50 W, SMA)', short:'RFHB05M01GVT', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.2, through:3.2, maxW:50, f:[500,1000], src:'RFHB05M01GVT.pdf',
+    note:'3 dB hybrid coupler, 500 MHz – 1 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.2 dB lower (3 dB for the split + 0.2 dB real loss, 0.3 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb05m03gvth:{name:'RF-Lambda RFHB05M03GVT-H (3 dB hybrid, 50 W, SMA)', short:'RFHB05M03GVT-H', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.4, through:3.4, maxW:50, f:[500,2000], src:'RFHB05M03GVT-H.pdf',
+    note:'3 dB hybrid coupler, 500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.4 dB lower (3 dB for the split + 0.4 dB real loss, 0.5 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb05m03gvt:{name:'RF-Lambda RFHB05M03GVT (3 dB hybrid, 50 W, SMA)', short:'RFHB05M03GVT', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.4, through:3.4, maxW:50, f:[500,2000], src:'RFHB05M03GVT.pdf',
+    note:'3 dB hybrid coupler, 500 MHz – 2 GHz. It starts at 500 MHz, so 470–500 MHz is not covered.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.4 dB lower (3 dB for the split + 0.4 dB real loss, 0.5 dB at most).\nMaximum 50 W.\nSMA sockets, not BNC — it needs adaptors or SMA cables.'},
+  rfl_rfhb38m52mvn:{name:'RF-Lambda RFHB38M52MVN (3 dB hybrid, 120 W, N)', short:'RFHB38M52MVN', grp:'RF-Lambda hybrid couplers', hyb:true, coupling:3.2, through:3.2, maxW:120, f:[380,520], src:'RFHB38M52MVN.pdf',
+    note:'3 dB hybrid coupler, 380–520 MHz. It stops at 520 MHz.\nTwo inputs and two outputs. Whatever goes into either input comes out of both outputs, about 3.2 dB lower (3 dB for the split + 0.2 dB real loss).\nMaximum 120 W.\nThe sheet says 200 W in one place and 120 W in another — the lower figure is used here.\nN sockets, not BNC — it needs adaptors or N cables.'},
+  genhyb:{name:'Other 3 dB hybrid coupler', short:'', hyb:true, coupling:3.3, through:3.3, maxW:null, f:null, src:'', note:'Two inputs and two outputs. Enter the loss to each output from its data sheet (3 dB + the insertion loss).'},
   generic:{name:'Other directional coupler', short:'', coupling:20, through:0.5, maxW:null, f:null, src:'', note:'Enter the tap and through loss from its data sheet.'}
 };
 const PADS = [1,2,3,4,5,6,7,8,9,10,12,15,20,30]; // Mini-Circuits HAT-x+ fixed pads, BNC male–female
@@ -516,11 +625,12 @@ let sel = null, selEdge = null;
 const node = id => S.nodes.find(n => n.id === id);
 const nid = p => p + (S.seq++);
 
+const isHyb = n => n.type === 'coupler' && !!(COUPLER[n.model] || {}).hyb;
 function outPorts(n){
   switch(n.type){
     case 'source': { const m = IEM[n.model]; return m.aux ? ['RF OUT', m.aux.label] : ['RF OUT']; }
     case 'split': return Array.from({length:n.ways}, (_,i) => 'Out ' + (i+1));
-    case 'coupler': return ['Through', 'Coupled'];
+    case 'coupler': return isHyb(n) ? ['Out 1', 'Out 2'] : ['Through', 'Coupled'];
     case 'combiner': {
       const c = combSpec(n), b = c.banks || 1, per = combIns(n) / b;
       return b === 1 ? ['Out'] : Array.from({length:b}, (_,i) => `Out ${'ABCD'[i]} (in ${i*per+1}–${(i+1)*per})`);
@@ -544,6 +654,7 @@ function inPorts(n){
   switch(n.type){
     case 'source': return [];
     case 'combiner': return Array.from({length:combIns(n)}, (_,i) => 'In ' + (i+1));
+    case 'coupler': return isHyb(n) ? ['In 1', 'In 2'] : ['In'];
     case 'rfof': return ['RF In'];
     case 'rfrx': return ['Optical in'];
     case 'amp': return AMP[n.model].ins ? Array.from({length:AMP[n.model].ins}, (_,i) => 'In ' + (i+1)) : ['In'];
@@ -821,15 +932,33 @@ function compute(){
       if (all.length && m.maxW != null && dbm2mw(tot) / 1000 > m.maxW + 1e-6) chk(n, 'bad', `Input ${fDbm(tot)} (${fMw(dbm2mw(tot))}) is over this splitter’s ${m.maxW} W rating.<br>Lower the transmitter power or use a higher-power splitter.`);
       if (m.f && !(banded.length && banded.length === all.length)) chk(n, 'info', `Rated ${m.f[0]}–${m.f[1]} MHz — check your frequencies are inside that range${m.f[0] > 470 ? ` (it does not cover 470–${m.f[0]} MHz)` : ''}.`);
     }
+    if (isHyb(n)){
+      // every carrier on either input comes out of both outputs
+      const L = +n.through || 0, o = all.map(c => ({...c, dbm:c.dbm - L}));
+      set(0, o); set(1, o);
+      const wiredIn = i => S.edges.some(e => e.to.n === n.id && e.to.p === i), wiredOut = p => S.edges.some(e => e.from.n === n.id && e.from.p === p);
+      [['In 1', 'ti0', wiredIn(0)], ['In 2', 'ti1', wiredIn(1)], ['Out 1', 'to0', wiredOut(0)], ['Out 2', 'to1', wiredOut(1)]].forEach(([name, k, w]) => {
+        if (!w && !n[k]) chk(n, 'warn', `${name} has nothing on it. Connect it, or fit a 50 Ω terminator and tick “${name} terminated”.`);
+      });
+      if (all.length) [['Out 1', 'to0', wiredOut(0)], ['Out 2', 'to1', wiredOut(1)]].forEach(([name, k, w]) => {
+        if (!w && n[k]){ const d = sumDbm(o.map(c => c.dbm)); chk(n, 'info', `The terminator on ${name} takes ${fMw(dbm2mw(d))} (${fDbm(d)}) — half of what goes in. Use one rated for at least that.`); }
+      });
+      const ids = all.map(c => c.cid), dup = [...new Set(ids.filter((v, i) => ids.indexOf(v) !== i))];
+      if (dup.length) chk(n, 'warn', `The same transmitter arrives on both inputs (${dup.map(id => esc(node(id).label)).join(', ')}). The two copies add or cancel depending on cable lengths, so the outputs will not match these figures.`);
+    }
     if (n.type === 'coupler'){
+      if (!isHyb(n)){
       set(0, all.map(c => ({...c, dbm:c.dbm - (+n.through||0)})));
       set(1, all.map(c => ({...c, dbm:c.dbm - (+n.coupling||0)})));
       if (!S.edges.some(e => e.from.n === n.id && e.from.p === 1)) chk(n, 'warn', 'Coupled port is unused — put a 50 Ω terminator on it.');
+      }
       const m = COUPLER[n.model];
       if (all.length && m.maxW != null && dbm2mw(tot) / 1000 > m.maxW + 1e-6) chk(n, 'bad', `Input ${fDbm(tot)} (${fMw(dbm2mw(tot))}) is over this coupler’s ${m.maxW} W rating.<br>Lower the transmitter power or use a higher-power coupler.`);
       if (banded.length && banded.length === all.length){}
       else if (m.f && m.f[1] < 470) chk(n, 'warn', `Rated ${m.f[0]}–${m.f[1]} MHz — below the UHF IEM band (470 MHz and up).`);
       else if (m.f && m.f[1] < 700) chk(n, 'info', `Rated ${m.f[0]}–${m.f[1]} MHz — check your frequencies are inside that range.`);
+      else if (m.f && m.f[0] > 470) chk(n, 'info', `Rated from ${m.f[0]} MHz — it does not cover 470–${m.f[0]} MHz. Check your frequencies are above ${m.f[0]} MHz.`);
+      else if (m.hyb && m.f) chk(n, 'info', `Rated ${m.f[0]}–${m.f[1]} MHz — check your frequencies are inside that range.`);
     }
     if (n.type === 'combiner'){
       const m = combSpec(n), g = combGain(n);
@@ -1002,6 +1131,7 @@ function portXY(pos, n, side, p){
 function subtitle(n){
   if (n.type === 'source') return IEM[n.model].name;
   if (n.type === 'split') return SPLIT[n.model].short ? `${SPLIT[n.model].short} · ${n.ways}-way splitter` : `${n.ways}-way splitter`;
+  if (isHyb(n)) return COUPLER[n.model].short ? `${COUPLER[n.model].short} · 3 dB hybrid` : '3 dB hybrid coupler';
   if (n.type === 'coupler') return COUPLER[n.model].short ? `${COUPLER[n.model].short} · ${n.coupling} dB coupler` : `${n.coupling} dB directional coupler`;
   if (n.type === 'combiner'){ const m = combSpec(n); return m.modes ? `${m.name.split(' (')[0]} · ${m.label.split(' (')[0]}` : m.name; }
   if (n.type === 'rfof') return RFOF[n.model].name + (n.ch ? ` · ch${n.ch}` : '');
@@ -1013,6 +1143,7 @@ function headline(n){
   const t = R.nodeTotal[n.id];
   if (n.type === 'source') return {txt:`${fMw(dbm2mw(srcDbm(n)))} · ${fDbm(srcDbm(n))}`, cls:''};
   if (n.type === 'split') return {txt:`each out ${fDb(-(10*Math.log10(n.ways)+(+n.excess||0)))} dB`, cls:''};
+  if (isHyb(n)) return {txt:`each out ${fDb(-n.through)} dB`, cls:''};
   if (n.type === 'coupler') return {txt:`thru ${fDb(-n.through)} / tap ${fDb(-n.coupling)} dB`, cls:''};
   if (n.type === 'combiner') return {txt:`${COMB[n.model].active?'gain':'loss'} ${fDb(combGain(n))} dB · ${t.n} carrier${t.n===1?'':'s'}`, cls:''};
   if (n.type === 'rfof') return {txt: t.n ? `In: ${fDbm(t.tot)} total (${t.n})` : 'In: —', cls:nodeStatus(n.id)};
@@ -1164,6 +1295,7 @@ function padOrderHtml(e, parts, inDbm, n, title, custom, ap){
 /* ---------- ledger ---------- */
 function stepsFor(n, inPort){ // returns [{outPort, delta, name}]
   if (n.type === 'split'){ const d = -(10*Math.log10(n.ways)+(+n.excess||0)); return outPorts(n).map((_,p)=>({p, d, what:`${n.ways}-way split (${f1(10*Math.log10(n.ways))} dB ideal + ${f1(+n.excess||0)} dB real loss)`})); }
+  if (isHyb(n)) return [0, 1].map(p => ({p, d:-(+n.through||0), what:'Hybrid coupler (half the power to each output)'}));
   if (n.type === 'coupler') return [{p:0, d:-(+n.through||0), what:'Coupler through path'}, {p:1, d:-(+n.coupling||0), what:'Coupler tap'}];
   if (n.type === 'combiner'){ const cut = combCut(n, (R.inp[n.id] || [])[inPort]); return [{p:combBank(n, inPort), d:combGain(n) - cut, what: COMB[n.model].active ? 'Active combiner gain' + (cut > 0.05 ? ` (limited to ${fMw(dbm2mw(combSpec(n).capDbm))})` : '') : 'Passive combiner loss'}]; }
   if (n.type === 'rfof') return [{p:0, d:0, what:'Over the fiber (optical)'}];
@@ -1224,6 +1356,14 @@ function renderLedger(){
 }
 
 /* ---------- inspector ---------- */
+// options for a model list; models with a grp (e.g. RF-Lambda) go under a heading so long lists stay readable
+function modelOpts(db, cur){
+  const one = ([k, v]) => `<option value="${esc(k)}" ${cur != null && k === String(cur) ? 'selected' : ''}>${esc(v.name)}</option>`;
+  const es = Object.entries(db), grps = [...new Set(es.map(e => e[1].grp).filter(Boolean))];
+  return es.filter(e => !e[1].grp && !/^gen/.test(e[0])).map(one).join('')
+    + grps.map(g => `<optgroup label="${esc(g)}">${es.filter(e => e[1].grp === g).map(one).join('')}</optgroup>`).join('')
+    + es.filter(e => !e[1].grp && /^gen/.test(e[0])).map(one).join('');
+}
 function opt(v, label, cur){ return `<option value="${esc(v)}" ${String(v)===String(cur)?'selected':''}>${esc(label)}</option>`; }
 function downstream(id){
   const out = new Set([id]); let grew = true;
@@ -1347,7 +1487,7 @@ function renderInspector(){
   }
   if (n.type === 'split'){
     const m = SPLIT[n.model];
-    h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${Object.entries(SPLIT).map(([k,v])=>opt(k, v.name, n.model)).join('')}</select></div>
+    h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${modelOpts(SPLIT, n.model)}</select></div>
       ${n.model === 'generic' ? `<div class="row"><label>Ways</label><select data-k="ways">${[2,3,4,8].map(w=>opt(w, w+'-way', n.ways)).join('')}</select></div>` : ''}
       <div class="row"><label>Extra loss (dB)</label><input type="number" step="0.1" min="0" data-k="excess" value="${n.excess}"></div>
       <div class="msg info">Each output: ${f1(10*Math.log10(n.ways))} dB (power split ${n.ways} ways) + ${f1(+n.excess||0)} dB real loss = <b>${fDb(-(10*Math.log10(n.ways)+(+n.excess||0)))} dB</b>.</div>
@@ -1358,17 +1498,20 @@ function renderInspector(){
   }
   if (n.type === 'coupler'){
     const m = COUPLER[n.model];
-    h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${Object.entries(COUPLER).map(([k,v])=>opt(k, v.name, n.model)).join('')}</select></div>
-      <div class="row"><label>Tap (coupled) loss</label><input type="number" step="0.1" min="0" data-k="coupling" value="${n.coupling}"> dB</div>
-      <div class="row"><label>Through loss</label><input type="number" step="0.1" min="0" data-k="through" value="${n.through}"> dB</div>
+    h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${modelOpts(COUPLER, n.model)}</select></div>
+      ${m.hyb ? `<div class="row"><label>Loss to each output</label><input type="number" step="0.05" min="0" data-k="through" value="${n.through}"> dB</div>
+      <div class="row"><label>Terminated ports</label><div>${[['ti0', 'In 1', S.edges.some(e => e.to.n === n.id && e.to.p === 0)], ['ti1', 'In 2', S.edges.some(e => e.to.n === n.id && e.to.p === 1)], ['to0', 'Out 1', S.edges.some(e => e.from.n === n.id && e.from.p === 0)], ['to1', 'Out 2', S.edges.some(e => e.from.n === n.id && e.from.p === 1)]]
+        .map(([k, name, w]) => `<label style="min-width:0;color:inherit;display:block"><input type="checkbox" data-k="${k}" ${n[k] && !w ? 'checked' : ''} ${w ? 'disabled' : ''}> ${name} terminated${w ? ' (in use)' : ''}</label>`).join('')}</div></div>`
+      : `<div class="row"><label>Tap (coupled) loss</label><input type="number" step="0.1" min="0" data-k="coupling" value="${n.coupling}"> dB</div>
+      <div class="row"><label>Through loss</label><input type="number" step="0.1" min="0" data-k="through" value="${n.through}"> dB</div>`}
       ${m.maxW != null ? `<div class="msg info">Maximum input: <b>${m.maxW} W</b> (${fDbm(mw2dbm(m.maxW * 1000))}).</div>` : ''}
-      <div class="note">${noteHtml(m.note)}${n.model !== 'generic' ? '<br>The losses above are typical figures — change them if you measure something different.' : ''}${m.bi ? '<br>Put a 50 Ω terminator on the reverse coupled port.' : ''}</div>
-      <div class="note">A directional coupler keeps almost all the power on the main path and taps a small copy for fiber — useful when the main stage needs full power and the fiber link only needs ~0 dBm.</div>`;
-    h += inputBlock(n, 0, 'Input');
+      <div class="note">${noteHtml(m.note)}${n.model !== 'generic' && n.model !== 'genhyb' ? '<br>The losses above are typical figures — change them if you measure something different.' : ''}${m.bi ? '<br>Put a 50 Ω terminator on the reverse coupled port.' : ''}</div>
+      <div class="note">${m.hyb ? 'A hybrid coupler has four sockets. Signals on either input are shared equally between both outputs, and the two inputs are kept apart from each other. Any socket you do not use needs a 50 Ω terminator.' : 'A directional coupler keeps almost all the power on the main path and taps a small copy for fiber — useful when the main stage needs full power and the fiber link only needs ~0 dBm.'}</div>`;
+    if (m.hyb){ h += inputBlock(n, 0, 'In 1'); h += inputBlock(n, 1, 'In 2'); } else h += inputBlock(n, 0, 'Input');
   }
   if (n.type === 'combiner'){
     const m = combSpec(n);
-    h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${Object.entries(COMB).map(([k,v])=>opt(k, v.name, n.model)).join('')}</select></div>`;
+    h += `<div class="row"><label>Model</label><select data-k="model" style="flex:1">${modelOpts(COMB, n.model)}</select></div>`;
     if (m.modes) h += `<div class="row"><label>Mode</label><select data-k="mode" style="flex:1">${Object.entries(m.modes).map(([k,v])=>opt(k, v.label, m.modes[n.mode] ? n.mode : m.defMode)).join('')}</select></div>`;
     if (m.extComb) h += `<div class="row"><label>External combiner</label><select data-k="extComb">${opt('off', 'Off', n.extComb)}${opt('on', `On (+${m.extComb} dB from the transmitters)`, n.extComb)}</select></div>`;
     if (n.model === 'genpass' || n.model === 'genact') h += `<div class="row"><label>Inputs</label><input type="number" min="2" max="16" step="1" data-k="ins" value="${n.ins}"></div>`;
@@ -1448,7 +1591,7 @@ function fixNode(n){
   const num = (v, lo, d) => isFinite(+v) && v !== '' && v != null ? Math.max(lo, +v) : d;
   if (n.type === 'source'){ if (!(+n.mw > 0)) n.mw = IEM[n.model].def; n.mw = +n.mw; n.extComp = n.extComp === 'on' && IEM[n.model].compMax ? 'on' : 'off'; }
   if (n.type === 'split'){ if (!Object.hasOwn(SPLIT, n.model)) n.model = 'generic'; if (n.model !== 'generic') n.ways = SPLIT[n.model].ways; n.ways = Math.min(16, Math.max(2, Math.round(+n.ways) || 2)); n.excess = num(n.excess, 0, 0.5); }
-  if (n.type === 'coupler'){ if (!Object.hasOwn(COUPLER, n.model)) n.model = 'generic'; n.coupling = num(n.coupling, 0, 20); n.through = num(n.through, 0, 0.5); }
+  if (n.type === 'coupler'){ if (!Object.hasOwn(COUPLER, n.model)) n.model = 'generic'; n.coupling = num(n.coupling, 0, 20); n.through = num(n.through, 0, 0.5); ['ti0','ti1','to0','to1'].forEach(k => { if (COUPLER[n.model].hyb) n[k] = !!n[k]; else delete n[k]; }); }
   if (n.type === 'combiner'){ const cm = COMB[n.model]; if (cm.modes && !cm.modes[n.mode]) n.mode = cm.defMode; n.extComb = n.extComb === 'on' ? 'on' : 'off'; n.ins = Math.min(16, Math.max(2, Math.round(+n.ins) || 4)); n.excess = num(n.excess, 0, 0.5); }
   if (n.type === 'amp'){ if (n.inMode !== 'active') n.inMode = 'passive'; delete n.maxW; n.outW = AMP[n.model].ins && +n.outW > 0 ? Math.min(5, +n.outW) : null; }
   return n;
@@ -1502,7 +1645,7 @@ fitSelect(document.getElementById('examples'), 'Load example');
 document.querySelectorAll('[data-addsel]').forEach(s => {
   const [ph, db] = ADDSEL[s.dataset.addsel];
   fitSelect(s, ph); // as wide as its label only; the open menu still grows to fit the longest model name
-  s.innerHTML = `<option value="">${ph}</option>` + Object.entries(db).map(([k,v]) => `<option value="${k}">${esc(v.name)}</option>`).join('')
+  s.innerHTML = `<option value="">${ph}</option>` + modelOpts(db)
     + (s.dataset.addsel === 'rfof' ? `<option value="mfl-ttrr">Wisycom MFL-TTRR chassis (TX ch51/53, RX ch55/57)</option><option value="mfl-rrtt">Wisycom MFL-RRTT chassis (RX ch51/53, TX ch55/57)</option>` : '');
   s.onchange = () => {
     const t = s.dataset.addsel, model = s.value; s.value = ''; if (!model) return;
@@ -1727,6 +1870,7 @@ insp.addEventListener('change', ev => {
     const e = S.edges.find(e => e.id === t.dataset.edge); e[t.dataset.k] = Math.max(0, +t.value || 0); render(); return;
   }
   const k = t.dataset.k; if (!k) return;
+  if (t.type === 'checkbox'){ n[k] = t.checked; render(); return; }
   let v = t.value;
   if (['mw','ways','excess','coupling','through','ins'].includes(k)) v = +v;
   if (['gainOverride','target','max','maxOut','outW'].includes(k)) v = v === '' ? null : +v;
@@ -1740,7 +1884,7 @@ insp.addEventListener('change', ev => {
     if (n.type === 'amp'){ n.gainOverride = null; n.maxOut = null; n.outW = null; }
     if (n.type === 'combiner') n.gainOverride = null;
     if (n.type === 'split' && SPLIT[v] && v !== 'generic'){ n.ways = SPLIT[v].ways; n.excess = SPLIT[v].excess; }
-    if (n.type === 'coupler' && COUPLER[v] && v !== 'generic'){ n.coupling = COUPLER[v].coupling; n.through = COUPLER[v].through; }
+    if (n.type === 'coupler' && COUPLER[v] && (v !== 'generic' || n.through > 2)){ /* a generic coupler keeps the figures typed in, unless they came from a hybrid */ n.coupling = COUPLER[v].coupling; n.through = COUPLER[v].through; }
   }
   fixNode(n);
   if (k === 'model' && n.type === 'source'){ const m = IEM[v]; if (m.powers && !m.powers.includes(+n.mw)) n.mw = m.def; }
